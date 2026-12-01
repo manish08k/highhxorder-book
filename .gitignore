@@ -1,0 +1,7 @@
+feed.itch
+gen
+bench
+ab
+test
+*.dSYM/
+out.json

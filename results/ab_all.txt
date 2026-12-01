@@ -1,0 +1,17 @@
+# ./ab /tmp/feed.itch 12 0 0 5 1 2 7 3 4   (randomised round-robin order, 12 rounds, pinned core, steal ticks 64)
+variant                           median       p25      best     worst paired(median) best-of vs 1st
+v0-baseline                        6.19M     5.96M     6.44M     5.77M         1.000x         1.000x
+v1x-pmr-pool (rejected)            3.67M     3.65M     3.91M     3.23M         0.590x         0.608x
+v1-pool-alloc                      7.93M     7.69M     8.46M     6.63M         1.311x         1.315x
+v2-flat-layout                    18.19M    17.03M    20.94M    15.49M         2.963x         3.253x
+v2h-blocked-hash                  18.41M    18.23M    19.54M    15.84M         3.012x         3.036x
+v3-branch-reduced                 16.71M    16.48M    18.38M    13.34M         2.772x         2.855x
+v4-prefetch                       16.37M    15.73M    17.77M    12.82M         2.659x         2.761x
+
+# ./ab /tmp/feed.itch 20 0 2 7 3 4 6   (20 rounds)
+variant                           median       p25      best     worst paired(median) best-of vs 1st
+v2-flat-layout                    20.08M    18.82M    22.36M    15.97M         1.000x         1.000x
+v2h-blocked-hash                  19.27M    18.71M    21.08M    16.48M         0.986x         0.943x
+v3-branch-reduced                 18.34M    17.80M    19.77M    15.22M         0.907x         0.884x
+v4-prefetch                       17.30M    16.83M    18.30M    15.59M         0.851x         0.819x
+v3x-all-branchless (rejected)     16.20M    15.63M    17.85M    13.65M         0.827x         0.798x
