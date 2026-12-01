@@ -1,0 +1,17 @@
+{
+  "name": "jsdrill",
+  "version": "1.0.0",
+  "description": "Implementing JavaScript array methods from scratch",
+  "main": "items.js",
+  "scripts": {
+    "test": "node files/test/testEach.js && node files/test/testMap.js && node files/test/testReduce.js && node files/test/testFind.js && node files/test/testFilter.js && node files/test/testFlatten.js"
+  },
+  "keywords": [
+    "javascript",
+    "arrays",
+    "recursion",
+    "callbacks"
+  ],
+  "author": "Manish",
+  "license": "MIT"
+}
